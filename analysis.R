@@ -85,3 +85,17 @@ cat("Shapiro-Wilk test, male applicants:\n")
 print(shapiro.test(male))
 # Both p-values are far below 0.05 and both groups are right-skewed (Figure 2),
 # so the Wilcoxon rank-sum test is used instead of a t-test     im doing this project for the my team research project everyone is doing two tasks my task is the above two things help me to do the both tasks and i want to push this to git help me to write the messages to commit 
+
+#### Step 5: hypothesis test ###################################################
+income_test <- wilcox.test(Total_Income ~ Gender, data = applicants, conf.int = TRUE)
+print(income_test)
+
+z_value <- qnorm(income_test$p.value / 2)
+effect_r <- abs(z_value) / sqrt(nrow(applicants))
+cat("Difference in medians (female - male):", median(female) - median(male), "\n")
+cat("Z:", round(z_value, 2), "\n")
+cat("Effect size r = |Z| / sqrt(N):", round(effect_r, 2), "\n")
+cat("Chance that a random female applicant earns more than a random male applicant",
+    "(ties count half):", round(unname(income_test$statistic) / (length(female) * length(male)), 3), "\n")
+cat("Decision at alpha = 0.05:",
+    ifelse(income_test$p.value < 0.05, "reject H0", "do not reject H0"), "\n")

@@ -108,3 +108,76 @@ cat("\nSensitivity check, all", nrow(raw), "rows:\n")
 print(all_rows_test)
 cat("Effect size r (all rows):",
     round(abs(qnorm(all_rows_test$p.value / 2)) / sqrt(nrow(raw)), 2), "\n")
+
+#### Step 7: figures ###########################################################
+group_colours <- c(Female = "#E69F00", Male = "#0072B2")
+comma <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+
+# Figure 1: box plot on a log10 axis. The coordinate transform changes only the
+# display, so box statistics and means are still computed on income in currency
+# units. The axis (20,000 to 2,000,000) extends past the data (27,000 to 1,575,000).
+# ggplot2 4.0.0 renamed coord_trans() to coord_transform()
+coord_log10 <- if (packageVersion("ggplot2") >= "4.0.0") {
+  coord_transform(y = "log10", ylim = c(20000, 2000000))
+} else {
+  coord_trans(y = "log10", ylim = c(20000, 2000000))
+}
+
+fig1 <- ggplot(applicants, aes(x = Gender, y = Total_Income, fill = Gender)) +
+  geom_point(position = position_jitter(width = 0.22, height = 0, seed = 7),
+             colour = "grey35", alpha = 0.08, size = 0.7) +
+  geom_boxplot(width = 0.5, outlier.shape = NA, alpha = 0.75) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 3.2, fill = "white") +
+  scale_fill_manual(values = group_colours) +
+  scale_y_continuous(breaks = c(20000, 50000, 100000, 200000, 500000, 1000000, 2000000),
+                     labels = comma) +
+  coord_log10 +
+  labs(title = "Annual income of credit card applicants by gender",
+       subtitle = paste0("One row per applicant (n = ", comma(nrow(applicants)),
+                         "); white diamonds mark group means"),
+       x = "Applicant gender",
+       y = "Annual income (currency units, log10 scale)",
+       fill = "Gender") +
+  theme_bw(base_size = 12)
+ggsave("Figure1_income_boxplot_by_gender.png", fig1, width = 7, height = 5.2, dpi = 300)
+
+# Figure 2: histograms with a normal curve built from each group's own mean
+# and SD. The curve is scaled to counts (n x bin width) and drawn from
+# -300,000 so that its impossible negative-income tail is visible.
+bin_width <- 45000
+normal_counts <- function(x, mean, sd, n) dnorm(x, mean, sd) * n * bin_width
+
+fig2 <- ggplot(applicants, aes(x = Total_Income)) +
+  geom_histogram(aes(fill = Gender), binwidth = bin_width, boundary = 11250,
+                 colour = "white", linewidth = 0.2) +
+  stat_function(data = data.frame(Gender = "Female"), inherit.aes = FALSE,
+                aes(colour = "Normal curve (group mean and SD)"),
+                fun = normal_counts, xlim = c(-300000, 1700000), n = 501, linewidth = 0.8,
+                args = list(mean = mean(female), sd = sd(female), n = length(female))) +
+  stat_function(data = data.frame(Gender = "Male"), inherit.aes = FALSE,
+                aes(colour = "Normal curve (group mean and SD)"),
+                fun = normal_counts, xlim = c(-300000, 1700000), n = 501, linewidth = 0.8,
+                args = list(mean = mean(male), sd = sd(male), n = length(male))) +
+  facet_wrap(~ Gender, ncol = 1) +
+  scale_fill_manual(values = group_colours) +
+  scale_colour_manual(values = "black", name = NULL) +
+  scale_x_continuous(breaks = seq(-250000, 1500000, 250000), labels = comma) +
+  scale_y_continuous(labels = comma) +
+  labs(title = "Distribution of annual income by gender",
+       subtitle = paste0("Bins of ", comma(bin_width), " currency units; ",
+                         "black lines show the normal curve each group would follow"),
+       x = "Annual income (currency units)",
+       y = "Number of applicants",
+       fill = "Gender") +
+  theme_bw(base_size = 12) +
+  theme(legend.position = "bottom")
+
+# y-axis limit set 10% above the tallest bar
+tallest_bar <- max(layer_data(fig2, 1)$count)
+fig2 <- fig2 + coord_cartesian(xlim = c(-300000, 1700000), ylim = c(0, 1.1 * tallest_bar))
+ggsave("Figure2_income_histogram_by_gender.png", fig2, width = 7.5, height = 6.5, dpi = 300)
+
+cat("\nTallest histogram bar:", tallest_bar, "applicants\n")
+cat("Figures saved: Figure1_income_boxplot_by_gender.png, Figure2_income_histogram_by_gender.png\n")
+cat(R.version.string, "| dplyr", as.character(packageVersion("dplyr")),
+    "| ggplot2", as.character(packageVersion("ggplot2")), "\n")

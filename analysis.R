@@ -51,3 +51,37 @@ applicants <- raw %>%
 
 cat("\nApplicants kept:", nrow(applicants), "of", nrow(raw), "rows\n")
 print(table(applicants$Gender))
+
+
+#### Step 3: descriptive statistics ############################################
+income_summary <- applicants %>%
+  group_by(Gender) %>%
+  summarise(n = n(),
+            mean = round(mean(Total_Income)),
+            sd = round(sd(Total_Income)),
+            median = median(Total_Income),
+            q1 = quantile(Total_Income, 0.25),
+            q3 = quantile(Total_Income, 0.75),
+            min = min(Total_Income),
+            max = max(Total_Income),
+            skewness = round(mean((Total_Income - mean(Total_Income))^3) /
+                               sd(Total_Income)^3, 2))
+cat("\nAnnual income by gender:\n")
+print(as.data.frame(income_summary))
+cat("Share of incomes that are multiples of 4,500:",
+    round(mean(applicants$Total_Income %% 4500 == 0), 3), "\n")
+
+
+
+
+#### Step 4: normality check ###################################################
+female <- applicants$Total_Income[applicants$Gender == "Female"]
+male <- applicants$Total_Income[applicants$Gender == "Male"]
+
+# shapiro.test accepts up to 5,000 values; both groups are below that
+cat("\nShapiro-Wilk test, female applicants:\n")
+print(shapiro.test(female))
+cat("Shapiro-Wilk test, male applicants:\n")
+print(shapiro.test(male))
+# Both p-values are far below 0.05 and both groups are right-skewed (Figure 2),
+# so the Wilcoxon rank-sum test is used instead of a t-test     im doing this project for the my team research project everyone is doing two tasks my task is the above two things help me to do the both tasks and i want to push this to git help me to write the messages to commit 

@@ -100,3 +100,11 @@ cat("Chance that a random female applicant earns more than a random male applica
 cat("Decision at alpha = 0.05:",
     ifelse(income_test$p.value < 0.05, "reject H0", "do not reject H0"), "\n")
 
+#### Step 6: sensitivity check on all account rows #############################
+# Same test without removing repeated profiles (applicants with several cards
+# are then counted several times)
+all_rows_test <- wilcox.test(Total_Income ~ Applicant_Gender, data = raw, conf.int = TRUE)
+cat("\nSensitivity check, all", nrow(raw), "rows:\n")
+print(all_rows_test)
+cat("Effect size r (all rows):",
+    round(abs(qnorm(all_rows_test$p.value / 2)) / sqrt(nrow(raw)), 2), "\n")

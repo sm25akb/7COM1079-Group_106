@@ -1,0 +1,53 @@
+##############################################################################
+## 7COM1079 Team Research and Development Project - analysis.R
+## Data: Credit Card Approval Prediction (Cleaned Version), Application_Data.csv
+##
+## RQ: Is there a difference in annual income between male and female
+##     credit card applicants?
+##   H0: male and female annual incomes come from the same distribution
+##       (neither group tends to have the higher income)
+##   H1: one group tends to have the higher income (two-sided)
+##   Test: Wilcoxon rank-sum test (income is not normal), alpha = 0.05
+##
+## Usage (from this folder):  Rscript analysis.R > Rscript.log 2>&1
+## Packages: dplyr and ggplot2 (coord_transform from 4.0.0, coord_trans before)
+##############################################################################
+install.packages(c("dplyr", "ggplot2"))
+library(dplyr, warn.conflicts = FALSE)
+library(ggplot2)
+options(width = 110)
+
+#### Step 1: read the file ####################################################
+# Text columns are padded with trailing spaces, so strip.white = TRUE trims them
+raw <- read.csv("Application_Data.csv", strip.white = TRUE, stringsAsFactors = FALSE)
+cat("Rows x columns:", dim(raw), "\n")
+cat("Missing values in the whole file:", sum(is.na(raw)), "\n")
+cat("Distinct Applicant_ID values:", n_distinct(raw$Applicant_ID), "\n")
+cat("Applicant gender codes:\n")
+print(table(raw$Applicant_Gender))
+
+# Status is not a separate approval decision: it is 0 whenever an account has
+# at least as many bad-debt months as good-debt months
+cat("\nStatus against (Total_Bad_Debt >= Total_Good_Debt):\n")
+print(table(Status = raw$Status, bad_at_least_good = raw$Total_Bad_Debt >= raw$Total_Good_Debt))
+
+#### Step 2: keep one row per applicant ########################################
+# Each row is a card account. Many applicants hold several accounts, so the
+# same personal details repeat under different IDs (up to 51 times). Income
+# and gender belong to the person, so repeated profiles are kept only once.
+profile_cols <- c("Applicant_Gender", "Owned_Car", "Owned_Realty", "Total_Children",
+                  "Total_Income", "Income_Type", "Education_Type", "Family_Status",
+                  "Housing_Type", "Owned_Work_Phone", "Owned_Phone", "Owned_Email",
+                  "Job_Title", "Total_Family_Members", "Applicant_Age", "Years_of_Working")
+
+cat("\nRows per applicant profile (number of profiles with 1, 2, ... rows):\n")
+print(table(table(do.call(paste, raw[profile_cols]))))
+
+applicants <- raw %>%
+  distinct(across(all_of(profile_cols)), .keep_all = TRUE) %>%
+  mutate(Gender = factor(Applicant_Gender, levels = c("F", "M"),
+                         labels = c("Female", "Male"))) %>%
+  select(Applicant_ID, Gender, Total_Income)
+
+cat("\nApplicants kept:", nrow(applicants), "of", nrow(raw), "rows\n")
+print(table(applicants$Gender))

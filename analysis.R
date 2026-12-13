@@ -99,3 +99,4 @@ cat("Chance that a random female applicant earns more than a random male applica
     "(ties count half):", round(unname(income_test$statistic) / (length(female) * length(male)), 3), "\n")
 cat("Decision at alpha = 0.05:",
     ifelse(income_test$p.value < 0.05, "reject H0", "do not reject H0"), "\n")
+

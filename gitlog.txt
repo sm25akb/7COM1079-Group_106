@@ -1,0 +1,209 @@
+commit 03a151e67790ea2170513a63605159dfb7494d81
+Merge: c2b1a19 1c1ac6d
+Author: VISHNU BANKAPURI <vb25abp@herts.ac.uk>
+Date:   2026-12-14
+
+    added url in word document
+
+commit c2b1a19a432a88d47d55aea6c986525f81aa9974
+Author: VISHNU BANKAPURI <vb25abp@herts.ac.uk>
+Date:   2026-12-14
+
+    Added repository clone URL
+
+ 7COM1079_Final Report_G106.docx | Bin 326086 -> 325203 bytes
+ ~$OM1079_Final Report_G106.docx | Bin 162 -> 0 bytes
+ ~WRL2023.tmp                    | Bin 320755 -> 0 bytes
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 1c1ac6dd4fe035efc89cb057d95f8d7c915789ed
+Author: vishnu15791 <vb25abp@herts.ac.uk>
+Date:   2026-12-14
+
+    Add README with project overview, methodology, key findings and instructions to reproduce the analysis
+
+ README.md | 49 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+
+commit e000482ecee00439d36202f5812c1de9234e0d1a
+Author: VISHNU BANKAPURI <vb25abp@herts.ac.uk>
+Date:   2026-12-14
+
+    git logs and reviews
+
+ 7COM1079_Final Report_G106.docx | Bin 320755 -> 326086 bytes
+ gitlog.txt => gitlogs.txt       |  11 +++++++++++
+ ~$OM1079_Final Report_G106.docx | Bin 0 -> 162 bytes
+ ~WRL2023.tmp                    | Bin 0 -> 320755 bytes
+ 4 files changed, 11 insertions(+)
+
+commit 2a12fa2d088db1c0fda54bae718bb5d456e547db
+Author: VISHNU BANKAPURI <vb25abp@herts.ac.uk>
+Date:   2026-12-14
+
+    Add references and appendices
+
+ 7COM1079_Final Report_G106.docx | Bin 314102 -> 320755 bytes
+ gitlog.txt                      | 159 ++++++++++++++++++++++++++++++++++++++++
+ ~$OM1079_Final Report_G106.docx | Bin 162 -> 0 bytes
+ 3 files changed, 159 insertions(+)
+
+commit 94d09c584818d8b004a206bb79540327e8754823
+Author: JAGAN BHASIRI <jb26aac@herts.ac.uk>
+Date:   2026-12-14
+
+    Add conclusions, research limitations and future directions
+
+ 7COM1079_Final Report_G106.docx | Bin 313148 -> 314102 bytes
+ ~$OM1079_Final Report_G106.docx | Bin 162 -> 162 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 5b97f06fd4381768f9af22f578f95d680f022739
+Author: Chandana Basavaraju <cb26aad@herts.ac.uk>
+Date:   2026-12-14
+
+    Add group project evaluation and reflections
+
+ 7COM1079_Final Report_G106.docx | Bin 311703 -> 313148 bytes
+ ~$OM1079_Final Report_G106.docx | Bin 0 -> 162 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 25c8e95a80485bfb0758e40663798de79c7818e2
+Author: VAMSI CHEDUGONDI <vc25aaz@herts.ac.uk>
+Date:   2026-12-14
+
+    Add statistical analysis and hypothesis test results
+
+ 7COM1079_Final Report_G106.docx | Bin 310127 -> 311703 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 7a28940afd572356bd0891a2a857d37048b57c7e
+Author: Swathi Mulaka <sm25akb@herts.ac.uk>
+Date:   2026-12-14
+
+    Add data visualisation and descriptive statistics
+
+ 7COM1079_Final Report_G106.docx | Bin 28882 -> 310127 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit a61f720b3bfdda4182d932ce61bd359e750710c3
+Author: Vishnu Bankapuri <vb25abp@herts.ac.uk>
+Date:   2026-12-14
+
+    research motivation, dataset description, hypotheses and research gap
+
+ 7COM1079_Final Report_G106.docx         | Bin 0 -> 28882 bytes
+ 7COM1079_Final report_template (1).docx | Bin 26781 -> 0 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit e351b9a74012a8ac0ccbd062c8e32d156f8b6ab5
+Author: Vishnu Bankapuri <vb25abp@herts.ac.uk>
+Date:   2026-12-13
+
+    Implement income distribution visualisations using box plots, histograms and normal distribution curves by gender
+
+ Figure1_income_boxplot_by_gender.png   | Bin 0 -> 339653 bytes
+ Figure2_income_histogram_by_gender.png | Bin 0 -> 138709 bytes
+ analysis.R                             |  75 ++++++++++++++++++++++++++++++++-
+ 3 files changed, 74 insertions(+), 1 deletion(-)
+
+commit 35c58bb295a54436f4c99aba2c5fde7f8d9d311b
+Author: Jagan Bhasiri <jb26aac@herts.ac.uk>
+Date:   2026-12-13
+
+    Implement sensitivity analysis using all account records and calculate Wilcoxon effect size-2
+
+ analysis.R | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+commit 59a303c52b9411640a6ee1000f3b39dec2d309fd
+Author: Jagan Bhasiri <jb26aac@herts.ac.uk>
+Date:   2026-12-13
+
+    Implement sensitivity analysis using all account records and calculate Wilcoxon effect size
+
+ analysis.R | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 3137a00b26097dfb2dddf91c1b7d2a559f30e933
+Author: Chandana Basavaraju <cb26aad@herts.ac.uk>
+Date:   2026-12-13
+
+    Implement Wilcoxon rank-sum hypothesis test and calculate effect size for gender-based income comparison
+
+ analysis.R | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+commit 432bf1db14d9b13dd6ab05883710beff2be5f29f
+Author: Vamsi chedugondi <vc25aaz@herts.ac.uk>
+Date:   2026-12-13
+
+    Add income descriptive stats and Shapiro-Wilk normality tests and Summarised applicant income metrics, skewness, and 4,500 multiples by gender Ran Shapiro-Wilk tests for female and male income distributions.
+
+ analysis.R | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+commit de84aad3ad6435e1508c7cdedfca7bbf8b31e191
+Author: swathi mulaka <sm25akb@herts.ac.uk>
+Date:   2026-12-13
+
+    Add data loading and initial dataset exploration
+
+ analysis.R | 53 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+
+commit 02f17565b114933af15c1ca02c5d858f942267a3
+Author: swathi mulaka <sm25akb@herts.ac.uk>
+Date:   2026-12-13
+
+    Clean applicant records and create analysis dataset
+
+ Application_Script.R | 3 ---
+ 1 file changed, 3 deletions(-)
+
+commit becc3d5eaa3cd96215c278d57e7f16be8db02077
+Author: Chandana <cb26aad@herts.ac.uk>
+Date:   2026-12-11
+
+    import excel into Rstudio
+
+ 7COM1079-Group_106.Rproj | 13 +++++++++++++
+ Application_Script.R     |  3 +++
+ 2 files changed, 16 insertions(+)
+
+commit 270df82ec53e7defd70b92eafdb6e65cae8687fc
+Author: Chandana <cb26aad@herts.ac.uk>
+Date:   2026-12-11
+
+    from Rstudio
+
+ .gitignore | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit 7d3e3c2b4195725aa34640e96771f5ec156939c2
+Author: Vishnu Bankapuri <vb25abp@herts.ac.uk>
+Date:   2026-12-10
+
+    data set excel file
+
+ Application_Data.csv | 25129 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 25129 insertions(+)
+
+commit dcce81440632d93dc9adf571f4060710c7372d0b
+Author: Vamsi chedugondi <vc25aaz@herts.ac.uk>
+Date:   2026-12-10
+
+    Student_id and names_Added
+
+ 7COM1079_Final report_template (1).docx | Bin 36250 -> 26781 bytes
+ ~$OM1079_Final report_template (1).docx | Bin 0 -> 162 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 39d10ad67d51f41d9726a3c090591dc02654aa95
+Author: swathi mulaka <sm25akb@herts.ac.uk>
+Date:   2026-12-10
+
+    group106_template
+
+ 7COM1079_Final report_template (1).docx | Bin 0 -> 36250 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)

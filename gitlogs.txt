@@ -1,3 +1,14 @@
+commit 2a12fa2d088db1c0fda54bae718bb5d456e547db
+Author: VISHNU BANKAPURI <vb25abp@herts.ac.uk>
+Date:   2026-12-14
+
+    Add references and appendices
+
+ 7COM1079_Final Report_G106.docx | Bin 314102 -> 320755 bytes
+ gitlog.txt                      | 159 ++++++++++++++++++++++++++++++++++++++++
+ ~$OM1079_Final Report_G106.docx | Bin 162 -> 0 bytes
+ 3 files changed, 159 insertions(+)
+
 commit 94d09c584818d8b004a206bb79540327e8754823
 Author: JAGAN BHASIRI <jb26aac@herts.ac.uk>
 Date:   2026-12-14
